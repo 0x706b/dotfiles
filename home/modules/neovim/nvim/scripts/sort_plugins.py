@@ -66,7 +66,7 @@ CATEGORIES = {
     "UI": [
         "folke/drop.nvim",
         "folke/noice.nvim",
-        "glepnir/galaxyline.nvim",
+        "nvim-lualine/lualine.nvim",
         "lukas-reineke/indent-blankline.nvim",
         "mvllow/modes.nvim",
         "norcalli/nvim-colorizer.lua",

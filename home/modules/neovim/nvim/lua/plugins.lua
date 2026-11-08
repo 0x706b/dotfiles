@@ -336,9 +336,9 @@ require("lazy").setup({
   },
 
   {
-    'glepnir/galaxyline.nvim',
+    'nvim-lualine/lualine.nvim',
     config = function ()
-      require("config.galaxyline")
+      require("config.lualine")
     end,
     dependencies =
       {
