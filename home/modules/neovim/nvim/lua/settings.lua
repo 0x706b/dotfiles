@@ -33,21 +33,20 @@ api.nvim_create_autocmd("WinEnter", {
   callback = function()
     vim.cmd("syntax on")
     opt_local.cursorline = true
-  end
+  end,
 })
 
 api.nvim_create_autocmd("WinLeave", {
   callback = function()
     vim.cmd("syntax off")
     opt_local.cursorline = false
-  end
+  end,
 })
-
 
 api.nvim_create_autocmd("TextYankPost", {
   callback = function()
     vim.highlight.on_yank({ higroup = "IncSearch", timeout = 500 })
-  end
+  end,
 })
 
 -- Trigger checktime when certain events happen to refresh the buffer

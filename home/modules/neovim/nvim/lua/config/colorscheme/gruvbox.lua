@@ -84,9 +84,9 @@ local function get_colors()
   return color_groups[bg]
 end
 
-M.init = function ()
+M.init = function()
   require("gruvbox").setup({
-    contrast = "hard"
+    contrast = "hard",
   })
 
   local palette = get_colors()
@@ -103,20 +103,20 @@ M.init = function ()
     b = {
       red = palette.red,
       yellow = palette.yellow,
-      blue = palette.blue
+      blue = palette.blue,
     },
     n = {
       yellow = palette.neutral_yellow,
       red = palette.neutral_red,
       blue = palette.neutral_blue,
       green = palette.neutral_green,
-      magenta = palette.neutral_purple
+      magenta = palette.neutral_purple,
     },
     git = {
       add = palette.green,
       change = palette.blue,
-      delete = palette.red
-    }
+      delete = palette.red,
+    },
   }
 
   vim.cmd.colorscheme("gruvbox")
@@ -129,4 +129,3 @@ if not M.initialized then
 end
 
 return M
-

@@ -18,7 +18,7 @@ M.init = function()
     b = {
       red = palette.red,
       yellow = palette.orange,
-      blue = palette.blue
+      blue = palette.blue,
     },
     n = {
       red = palette.red,
@@ -30,8 +30,8 @@ M.init = function()
     git = {
       add = palette.green,
       change = palette.orange,
-      delete = palette.red
-    }
+      delete = palette.red,
+    },
   }
 
   vim.cmd.colorscheme("aura-soft-dark")

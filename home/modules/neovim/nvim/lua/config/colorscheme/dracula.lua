@@ -3,7 +3,7 @@ local M = {}
 M.initialized = false
 
 M.init = function()
-  local c = require('dracula').colors()
+  local c = require("dracula").colors()
 
   M.galaxyline_colors = {
     bg = c.bg,
@@ -16,7 +16,7 @@ M.init = function()
     b = {
       red = c.bright_red,
       yellow = c.bright_yellow,
-      blue = c.bright_blue
+      blue = c.bright_blue,
     },
     n = {
       red = c.red,
@@ -28,8 +28,8 @@ M.init = function()
     git = {
       add = c.green,
       change = c.orange,
-      delete = c.red
-    }
+      delete = c.red,
+    },
   }
 
   vim.cmd.colorscheme("dracula")

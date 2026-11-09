@@ -10,9 +10,9 @@ M.init = function()
       local theme = colors.theme
 
       return {
-        StatusLine = { bg = theme.ui.bg_p2 }
+        StatusLine = { bg = theme.ui.bg_p2 },
       }
-    end
+    end,
   }
   kanagawa.setup(options)
 
@@ -33,7 +33,7 @@ M.init = function()
     b = {
       red = palette.waveRed,
       yellow = palette.carpYellow,
-      blue = palette.springBlue
+      blue = palette.springBlue,
     },
     n = {
       red = palette.dragonRed,
@@ -45,8 +45,8 @@ M.init = function()
     git = {
       add = vcs.add,
       change = vcs.change,
-      delete = vcs.delete
-    }
+      delete = vcs.delete,
+    },
   }
 
   vim.cmd.colorscheme("kanagawa-wave")

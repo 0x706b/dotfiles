@@ -1,3 +1,3 @@
 require("modes").setup({
-  set_cursor = false
+  set_cursor = false,
 })

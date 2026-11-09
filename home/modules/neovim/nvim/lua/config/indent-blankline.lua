@@ -1,9 +1,9 @@
-require'ibl'.setup {
+require("ibl").setup({
   indent = {
-    char = '│'
+    char = "│",
   },
   exclude = {
-    buftypes = { 'nofile' }
+    buftypes = { "nofile" },
   },
   whitespace = {
     remove_blankline_trail = true,
@@ -14,20 +14,20 @@ require'ibl'.setup {
     include = {
       node_type = {
         ["*"] = {
-          'class',
-          'function',
-          'method',
-          '^if',
-          'switch',
-          'case',
-          'while',
-          'try',
-          'expression',
-          'object',
-          'statement',
-          'ternary'
-        }
-      }
-    }
-  }
-}
+          "class",
+          "function",
+          "method",
+          "^if",
+          "switch",
+          "case",
+          "while",
+          "try",
+          "expression",
+          "object",
+          "statement",
+          "ternary",
+        },
+      },
+    },
+  },
+})

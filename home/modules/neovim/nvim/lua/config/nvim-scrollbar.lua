@@ -8,6 +8,6 @@ require("scrollbar").setup({
     "noice",
     "prompt",
     "TelescopePrompt",
-    "neo-tree"
+    "neo-tree",
   },
 })

@@ -21,20 +21,20 @@ M.init = function()
     b = {
       red = z.rose,
       yellow = z.wood,
-      blue = z.water
+      blue = z.water,
     },
     n = {
       yellow = z.wood,
       green = z.leaf,
       red = z.rose,
       blue = z.sky,
-      magenta = z.blossom
+      magenta = z.blossom,
     },
     git = {
       add = z.leaf,
       change = z.wood,
-      delete = z.rose
-    }
+      delete = z.rose,
+    },
   }
 
   M.galaxyline_colors = lushUtils.lushToHex(colors)

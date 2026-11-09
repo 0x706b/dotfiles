@@ -1,6 +1,6 @@
 local M = {}
 
-M.lushToHex = function (colors)
+M.lushToHex = function(colors)
   local hex = {}
   for k, v in pairs(colors) do
     local h = v.hex

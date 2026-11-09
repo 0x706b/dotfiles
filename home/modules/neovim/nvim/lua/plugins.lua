@@ -11,9 +11,9 @@ require("lazy").setup({
   },
 
   {
-    'milanglacier/minuet-ai.nvim',
+    "milanglacier/minuet-ai.nvim",
     config = function()
-      require('config.minuet')
+      require("config.minuet")
     end,
   },
 
@@ -24,41 +24,41 @@ require("lazy").setup({
     enabled = true,
     branch = "main",
     build = function()
-      require('blink.cmp').build():pwait()
+      require("blink.cmp").build():pwait()
     end,
     dependencies = {
       "saghen/blink.lib",
-      "fang2hou/blink-copilot"
+      "fang2hou/blink-copilot",
     },
     config = function()
-      require('config.blink-cmp')
+      require("config.blink-cmp")
     end,
   },
 
   -- Editing
 
   {
-    'jdhao/better-escape.vim',
-    config = function ()
+    "jdhao/better-escape.vim",
+    config = function()
       vim.g.better_escape_interval = 300
-      vim.g.better_escape_shortcut = { 'jj' }
-    end
+      vim.g.better_escape_shortcut = { "jj" }
+    end,
   },
 
   {
-    'numToStr/Comment.nvim',
-    config = function ()
+    "numToStr/Comment.nvim",
+    config = function()
       require("config.comment")
-    end
+    end,
   },
 
-  'tpope/vim-surround',
+  "tpope/vim-surround",
 
   {
-    'windwp/nvim-autopairs',
-    config = function ()
+    "windwp/nvim-autopairs",
+    config = function()
       require("config.nvim-autopairs")
-    end
+    end,
   },
 
   -- File navigation
@@ -74,32 +74,32 @@ require("lazy").setup({
       -- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
     },
     config = function()
-      require('config.neotree')
-    end
+      require("config.neotree")
+    end,
   },
 
   {
-    'nvim-telescope/telescope.nvim',
-    tag = 'v0.2.1',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    "nvim-telescope/telescope.nvim",
+    tag = "v0.2.1",
+    dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       require("config.telescope")
-    end
+    end,
   },
 
   -- Git
 
   {
-    'lewis6991/gitsigns.nvim',
+    "lewis6991/gitsigns.nvim",
     dependencies = {
-      'nvim-lua/plenary.nvim'
+      "nvim-lua/plenary.nvim",
     },
-    config = function ()
-      require'config.gitsigns'
-    end
+    config = function()
+      require("config.gitsigns")
+    end,
   },
 
-  'tpope/vim-fugitive',
+  "tpope/vim-fugitive",
 
   -- Languages
 
@@ -107,15 +107,15 @@ require("lazy").setup({
 
   {
     "mrcjkb/haskell-tools.nvim",
-    tag = '3.1.9',
+    tag = "3.1.9",
     config = function()
       require("config.haskell-tools")
-    end
+    end,
   },
 
   {
-    'mrcjkb/rustaceanvim',
-    version = '^5', -- Recommended
+    "mrcjkb/rustaceanvim",
+    version = "^5", -- Recommended
     lazy = false, -- This plugin is already lazy
   },
 
@@ -123,7 +123,7 @@ require("lazy").setup({
     "p00f/clangd_extensions.nvim",
   },
 
-  'purescript-contrib/purescript-vim',
+  "purescript-contrib/purescript-vim",
 
   {
     "scalameta/nvim-metals",
@@ -133,7 +133,7 @@ require("lazy").setup({
     ft = { "scala", "sbt", "java" },
     config = function()
       require("config.nvim-metals")
-    end
+    end,
   },
 
   -- LSP
@@ -142,7 +142,7 @@ require("lazy").setup({
     "antosha417/nvim-lsp-file-operations",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "0x706b/neo-tree.nvim"
+      "0x706b/neo-tree.nvim",
     },
     config = function()
       require("lsp-file-operations").setup()
@@ -151,24 +151,24 @@ require("lazy").setup({
 
   {
     "aznhe21/actions-preview.nvim",
-    config = function ()
+    config = function()
       require("config.actions-preview")
-    end
+    end,
   },
 
   {
     "elentok/format-on-save.nvim",
     config = function()
       require("config.format-on-save")
-    end
+    end,
   },
 
   {
-    'neovim/nvim-lspconfig',
+    "neovim/nvim-lspconfig",
     branch = "master",
-    config = function ()
-      require('config.lsp')
-    end
+    config = function()
+      require("config.lsp")
+    end,
   },
 
   -- {
@@ -181,17 +181,17 @@ require("lazy").setup({
 
   {
     "smjonas/inc-rename.nvim",
-    config = function ()
+    config = function()
       require("config.inc-rename")
-    end
+    end,
   },
 
   -- Themes
 
-  { '0x706b/crumbling.nvim', enabled = false },
+  { "0x706b/crumbling.nvim", enabled = false },
 
   {
-    '0x706b/monotone.nvim',
+    "0x706b/monotone.nvim",
     priority = 9999,
     enabled = false,
     config = function()
@@ -199,19 +199,19 @@ require("lazy").setup({
     end,
   },
 
-  { '0x706b/parchment.nvim', enabled = false },
+  { "0x706b/parchment.nvim", enabled = false },
 
-  { '0x706b/zenburn.nvim', enabled = false },
+  { "0x706b/zenburn.nvim", enabled = false },
 
   {
-    'AlexvZyl/nordic.nvim',
+    "AlexvZyl/nordic.nvim",
     lazy = false,
     priority = 1000,
-    enabled = false
+    enabled = false,
   },
 
   {
-    'baliestri/aura-theme',
+    "baliestri/aura-theme",
     lazy = false,
     priority = 9999,
     config = function(plugin)
@@ -227,21 +227,21 @@ require("lazy").setup({
     config = function()
       require("config.colorscheme.current_color").set_colorscheme("catppuccin")
     end,
-    enabled = false
+    enabled = false,
   },
 
-  { 'ellisonleao/gruvbox.nvim', enabled = false },
+  { "ellisonleao/gruvbox.nvim", enabled = false },
 
-  { 'lifepillar/vim-solarized8', enabled = false },
+  { "lifepillar/vim-solarized8", enabled = false },
 
-  { 'mcchrish/zenbones.nvim', enabled = false },
+  { "mcchrish/zenbones.nvim", enabled = false },
 
-  { 'Mofiqul/dracula.nvim', enabled = false },
+  { "Mofiqul/dracula.nvim", enabled = false },
 
   { "projekt0n/github-nvim-theme", enabled = false },
 
   {
-    'ramojus/mellifluous.nvim',
+    "ramojus/mellifluous.nvim",
     priority = 9999,
     config = function()
       require("config.colorscheme.current_color").set_colorscheme("mellifluous")
@@ -252,22 +252,22 @@ require("lazy").setup({
   {
     "rebelot/kanagawa.nvim",
     priority = 9999,
-    config = function ()
+    config = function()
       require("config.colorscheme.current_color").set_colorscheme("kanagawa")
     end,
     enabled = false,
   },
 
-  'rktjmp/lush.nvim',
+  "rktjmp/lush.nvim",
 
-  { 'sainnhe/everforest', enabled = false },
+  { "sainnhe/everforest", enabled = false },
 
-  { 'sainnhe/sonokai', enabled = false },
+  { "sainnhe/sonokai", enabled = false },
 
   {
     "vague2k/vague.nvim",
     priority = 9999,
-    config = function ()
+    config = function()
       require("config.colorscheme.current_color").set_colorscheme("vague")
     end,
     enabled = false,
@@ -288,39 +288,39 @@ require("lazy").setup({
   -- },
 
   {
-    'nvim-treesitter/nvim-treesitter',
+    "nvim-treesitter/nvim-treesitter",
     branch = "main",
-    run = ':TSUpdate',
+    run = ":TSUpdate",
     dependencies = {
-      'JoosepAlviste/nvim-ts-context-commentstring',
+      "JoosepAlviste/nvim-ts-context-commentstring",
       -- 'nvim-treesitter/playground',
     },
-    config = function ()
-      require('ts_context_commentstring').setup({
+    config = function()
+      require("ts_context_commentstring").setup({
         enable_autocmd = false,
       })
-      require'config.treesitter'
+      require("config.treesitter")
     end,
   },
 
   {
     "windwp/nvim-ts-autotag",
-    config = function ()
-      require('config.nvim-ts-autotag')
-    end
+    config = function()
+      require("config.nvim-ts-autotag")
+    end,
   },
 
   {
-    'windwp/nvim-ts-autotag',
-    config = function ()
+    "windwp/nvim-ts-autotag",
+    config = function()
       require("config.nvim-ts-autotag")
-    end
+    end,
   },
 
   -- UI
 
   {
-    "folke/drop.nvim"
+    "folke/drop.nvim",
   },
 
   {
@@ -332,71 +332,77 @@ require("lazy").setup({
     },
     config = function()
       require("config.noice")
-    end
+    end,
   },
 
   {
-    'nvim-lualine/lualine.nvim',
-    config = function ()
+    "nvim-lualine/lualine.nvim",
+    config = function()
       require("config.lualine")
     end,
-    dependencies =
-      {
-        { 'nvim-tree/nvim-web-devicons', opt = true },
-      }
+    dependencies = {
+      { "nvim-tree/nvim-web-devicons", opt = true },
+    },
   },
 
   {
-    'lukas-reineke/indent-blankline.nvim',
-    commit = "e7a4442e055ec953311e77791546238d1eaae507",
+    "lukas-reineke/indent-blankline.nvim",
     config = function()
-      require'config.indent-blankline'
-    end
+      require("config.indent-blankline")
+    end,
   },
 
   {
     "mvllow/modes.nvim",
     config = function()
       require("config.modes")
-    end
+    end,
   },
 
   {
     "norcalli/nvim-colorizer.lua",
-    config = function ()
+    config = function()
       require("config.nvim-colorizer")
-    end
+    end,
   },
 
-  'nvim-tree/nvim-web-devicons',
+  "nvim-tree/nvim-web-devicons",
 
   {
     "petertriho/nvim-scrollbar",
     version = "v1",
-    config = function ()
+    config = function()
       require("config.nvim-scrollbar")
-    end
+    end,
   },
 
   {
-    'romgrk/barbar.nvim',
-    dependencies = 'nvim-tree/nvim-web-devicons',
+    "romgrk/barbar.nvim",
+    dependencies = "nvim-tree/nvim-web-devicons",
     config = function()
-      require'config.barbar'
-    end
+      require("config.barbar")
+    end,
   },
 
-  'ryanoasis/vim-devicons',
+  "ryanoasis/vim-devicons",
 
   {
     "swaits/zellij-nav.nvim",
     lazy = true,
     event = "VeryLazy",
     keys = {
-      { "<c-h>", "<cmd>ZellijNavigateLeftTab<cr>",  { silent = true, desc = "navigate left or tab"  } },
-      { "<c-j>", "<cmd>ZellijNavigateDown<cr>",  { silent = true, desc = "navigate down"  } },
-      { "<c-k>", "<cmd>ZellijNavigateUp<cr>",    { silent = true, desc = "navigate up"    } },
-      { "<c-l>", "<cmd>ZellijNavigateRightTab<cr>", { silent = true, desc = "navigate right or tab" } },
+      {
+        "<c-h>",
+        "<cmd>ZellijNavigateLeftTab<cr>",
+        { silent = true, desc = "navigate left or tab" },
+      },
+      { "<c-j>", "<cmd>ZellijNavigateDown<cr>", { silent = true, desc = "navigate down" } },
+      { "<c-k>", "<cmd>ZellijNavigateUp<cr>", { silent = true, desc = "navigate up" } },
+      {
+        "<c-l>",
+        "<cmd>ZellijNavigateRightTab<cr>",
+        { silent = true, desc = "navigate right or tab" },
+      },
     },
     opts = {},
   },

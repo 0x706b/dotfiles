@@ -10,4 +10,3 @@ map("n", "<leader>h", ":wincmd h<CR>", { noremap = true, silent = true })
 map("n", "<leader>j", ":wincmd j<CR>", { noremap = true, silent = true })
 map("n", "<leader>k", ":wincmd k<CR>", { noremap = true, silent = true })
 map("n", "<leader>l", ":wincmd l<CR>", { noremap = true, silent = true })
-

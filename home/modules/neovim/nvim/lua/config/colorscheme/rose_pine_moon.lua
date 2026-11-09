@@ -28,13 +28,13 @@ M.init = function()
       yellow = c.rose,
       blue = c.pine,
       green = c.foam,
-      magenta = c.iris
+      magenta = c.iris,
     },
     git = {
       add = c.foam,
       change = c.pine,
-      delete = c.love
-    }
+      delete = c.love,
+    },
   }
 
   M.initialized = true

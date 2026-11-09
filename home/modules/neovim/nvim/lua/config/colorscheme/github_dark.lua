@@ -7,10 +7,10 @@ M.init = function()
     theme_style = "dark",
     overrides = function(c)
       return {
-        StatusLine = {bg = c.bg_highlight},
-        TabLineSel = {bg = c.bg_visual_selection}
+        StatusLine = { bg = c.bg_highlight },
+        TabLineSel = { bg = c.bg_visual_selection },
       }
-    end
+    end,
   })
 
   local palette = require("github-theme.palette.dark")
@@ -28,20 +28,20 @@ M.init = function()
     b = {
       red = c.error,
       yellow = c.warning,
-      blue = c.blue
+      blue = c.blue,
     },
     n = {
       red = c.red,
       yellow = c.yellow,
       blue = c.blue,
       green = c.green,
-      magenta = c.magenta
+      magenta = c.magenta,
     },
     git = {
       add = c.git.add,
       change = c.git.change,
-      delete = c.git.delete
-    }
+      delete = c.git.delete,
+    },
   }
 
   vim.cmd.colorscheme("github_dark")

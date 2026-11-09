@@ -9,7 +9,7 @@ M.init = function()
 
   require("nordic").load()
 
-  local c = require('nordic.colors')
+  local c = require("nordic.colors")
 
   M.galaxyline_colors = {
     bg = c.gray0,
@@ -22,7 +22,7 @@ M.init = function()
     b = {
       red = c.red.bright,
       yellow = c.yellow.bright,
-      blue = c.blue1
+      blue = c.blue1,
     },
     n = {
       red = c.red.base,
@@ -34,8 +34,8 @@ M.init = function()
     git = {
       add = c.green.base,
       change = c.orange.base,
-      delete = c.red.base
-    }
+      delete = c.red.base,
+    },
   }
 
   M.initialized = true

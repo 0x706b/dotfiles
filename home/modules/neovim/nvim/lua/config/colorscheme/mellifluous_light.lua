@@ -7,27 +7,27 @@ M.init = function()
   vim.opt.background = "light"
 
   mellifluous.setup({
-    color_set = 'mellifluous',
+    color_set = "mellifluous",
     mellifluous = {
       bg_contrast = "soft",
     },
     plugins = {
-      treesitter = true
+      treesitter = true,
     },
     transparent_background = {
-      floating_windows = false
+      floating_windows = false,
     },
     flat_background = {
-      floating_windows = true
+      floating_windows = true,
     },
     highlight_overrides = {
       light = function(hl, colors)
         hl.set("DiagnosticUnderlineError", { undercurl = true, sp = hl.get("DiagnosticError").fg })
-        hl.set("DiagnosticUnderlineWarn",  { undercurl = true, sp = hl.get("DiagnosticWarn").fg })
-        hl.set("DiagnosticUnderlineHint",  { undercurl = true, sp = hl.get("DiagnosticHint").fg })
-        hl.set("DiagnosticUnderlineInfo",  { undercurl = true, sp = hl.get("DiagnosticInfo").fg })
+        hl.set("DiagnosticUnderlineWarn", { undercurl = true, sp = hl.get("DiagnosticWarn").fg })
+        hl.set("DiagnosticUnderlineHint", { undercurl = true, sp = hl.get("DiagnosticHint").fg })
+        hl.set("DiagnosticUnderlineInfo", { undercurl = true, sp = hl.get("DiagnosticInfo").fg })
         hl.set("DiagnosticOk", { fg = colors.ui_green })
-        hl.set("DiagnosticUnderlineOk",  { undercurl = true, sp = hl.get("DiagnosticOk").fg })
+        hl.set("DiagnosticUnderlineOk", { undercurl = true, sp = hl.get("DiagnosticOk").fg })
         hl.set("DiagnosticUnnecessary", { fg = hl.get("Ignore").fg })
         hl.set("NeoTreeNormal", hl.get("Normal"))
         hl.set("NeoTreeNormalNC", hl.get("Normal"))
@@ -49,15 +49,19 @@ M.init = function()
         hl.set("Color8", { bg = colors.bg2.hex })
         hl.set("Color9", { bg = colors.red:lightened(li_value).hex })
         hl.set("Color10", { bg = colors.green:lightened(li_value).hex })
-        hl.set("Color11", { bg = (colors.yellow and colors.yellow:lightened(li_value).hex)
-          or colors.strings:lightened(li_value).hex })
+        hl.set("Color11", {
+          bg = (colors.yellow and colors.yellow:lightened(li_value).hex)
+            or colors.strings:lightened(li_value).hex,
+        })
         hl.set("Color12", { bg = colors.blue:lightened(li_value).hex })
         hl.set("Color13", { bg = colors.purple:lightened(li_value).hex })
-        hl.set("Color14", { bg = (colors.cyan and colors.cyan:lightened(li_value).hex)
-          or colors.blue:lightened(li_value).hex })
+        hl.set("Color14", {
+          bg = (colors.cyan and colors.cyan:lightened(li_value).hex)
+            or colors.blue:lightened(li_value).hex,
+        })
         hl.set("Color15", { bg = colors.fg2.hex })
-      end
-    }
+      end,
+    },
   })
 
   local hl, colors = mellifluous.load()
@@ -73,7 +77,7 @@ M.init = function()
     b = {
       red = colors.red.hex,
       yellow = colors.yellow.hex,
-      blue = colors.blue.hex
+      blue = colors.blue.hex,
     },
     n = {
       red = colors.red.hex,
@@ -85,8 +89,8 @@ M.init = function()
     git = {
       add = colors.green.hex,
       change = colors.orange.hex,
-      delete = colors.red.hex
-    }
+      delete = colors.red.hex,
+    },
   }
 
   vim.cmd.colorscheme("mellifluous")

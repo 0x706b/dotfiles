@@ -48,13 +48,13 @@
 --   }
 -- }
 
-local ts = require('nvim-treesitter')
+local ts = require("nvim-treesitter")
 -- State tracking for async parser loading
 local parsers_loaded = {}
 local parsers_pending = {}
 local parsers_failed = {}
 
-local ns = vim.api.nvim_create_namespace('treesitter.async')
+local ns = vim.api.nvim_create_namespace("treesitter.async")
 
 -- Helper to start highlighting and indentation
 local function start(buf, lang)
@@ -66,43 +66,43 @@ local function start(buf, lang)
 end
 
 -- Install core parsers after lazy.nvim finishes loading all plugins
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'LazyDone',
+vim.api.nvim_create_autocmd("User", {
+  pattern = "LazyDone",
   once = true,
   callback = function()
     ts.install({
-      'bash',
-      'comment',
-      'css',
-      'diff',
-      'fish',
-      'git_config',
-      'git_rebase',
-      'gitcommit',
-      'gitignore',
-      'html',
-      'javascript',
-      'json',
-      'latex',
-      'lua',
-      'luadoc',
-      'make',
-      'markdown',
-      'markdown_inline',
-      'norg',
-      'python',
-      'query',
-      'regex',
-      'scss',
-      'svelte',
-      'toml',
-      'tsx',
-      'typescript',
-      'typst',
-      'vim',
-      'vimdoc',
-      'vue',
-      'xml',
+      "bash",
+      "comment",
+      "css",
+      "diff",
+      "fish",
+      "git_config",
+      "git_rebase",
+      "gitcommit",
+      "gitignore",
+      "html",
+      "javascript",
+      "json",
+      "latex",
+      "lua",
+      "luadoc",
+      "make",
+      "markdown",
+      "markdown_inline",
+      "norg",
+      "python",
+      "query",
+      "regex",
+      "scss",
+      "svelte",
+      "toml",
+      "tsx",
+      "typescript",
+      "typst",
+      "vim",
+      "vimdoc",
+      "vue",
+      "xml",
     }, {
       max_jobs = 8,
     })
@@ -128,24 +128,24 @@ vim.api.nvim_set_decoration_provider(ns, {
   end),
 })
 
-local group = vim.api.nvim_create_augroup('TreesitterSetup', { clear = true })
+local group = vim.api.nvim_create_augroup("TreesitterSetup", { clear = true })
 
 local ignore_filetypes = {
-  'checkhealth',
-  'lazy',
-  'mason',
-  'snacks_dashboard',
-  'snacks_notif',
-  'snacks_win'
+  "checkhealth",
+  "lazy",
+  "mason",
+  "snacks_dashboard",
+  "snacks_notif",
+  "snacks_win",
 }
 
-vim.api.nvim_create_autocmd('FileType', { 
-  callback = function() 
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function()
     -- Enable treesitter highlighting and disable regex syntax
-    pcall(vim.treesitter.start) 
+    pcall(vim.treesitter.start)
     -- Enable treesitter-based indentation
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" 
-  end, 
+    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  end,
 })
 
 -- vim.api.nvim_create_autocmd('FileType', {
@@ -197,8 +197,8 @@ vim.api.nvim_create_autocmd('FileType', {
 -- }
 
 vim.api.nvim_set_keymap(
-  'n',
-  '<leader>sp',
+  "n",
+  "<leader>sp",
   ":lua require'nvim-treesitter-playground.hl-info'.show_hl_captures()<CR>",
   { noremap = true, silent = true }
 )

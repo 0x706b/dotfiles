@@ -24,7 +24,7 @@ M.init = function()
       highlights.FloatBorder.bg = colors.bg
       highlights.FloatBorder.sp = colors.comment
       highlights.FloatBorder.fg = colors.comment
-    end
+    end,
   })
 
   local colors = vague.get_palette()
@@ -40,7 +40,7 @@ M.init = function()
     b = {
       red = colors.error,
       yellow = colors.delta,
-      blue = colors.hint
+      blue = colors.hint,
     },
     n = {
       red = colors.error,
@@ -52,8 +52,8 @@ M.init = function()
     git = {
       add = colors.plus,
       change = colors.delta,
-      delete = colors.error
-    }
+      delete = colors.error,
+    },
   }
 
   vim.cmd.colorscheme("vague")
@@ -66,4 +66,3 @@ if not M.initialized then
 end
 
 return M
-

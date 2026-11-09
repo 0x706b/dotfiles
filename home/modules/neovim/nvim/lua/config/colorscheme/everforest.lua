@@ -5,13 +5,14 @@ local set_hl = vim.api.set_hl
 
 local function everforest_custom()
   local configuration = vim.fn["everforest#get_configuration"]()
-  local palette = vim.fn["everforest#get_palette"](configuration.background, configuration.colors_override)
+  local palette =
+    vim.fn["everforest#get_palette"](configuration.background, configuration.colors_override)
 
   local everforest_highlight = vim.fn["everforest_highlight"]
 
-  everforest_highlight('CursorLineNr', palette.grey2, palette.bg1)
-  everforest_highlight('typescriptCall', palette.fg, palette.none, 'italic')
-  everforest_highlight('typescriptOperator', palette.orange, palette.none)
+  everforest_highlight("CursorLineNr", palette.grey2, palette.bg1)
+  everforest_highlight("typescriptCall", palette.fg, palette.none, "italic")
+  everforest_highlight("typescriptOperator", palette.orange, palette.none)
 
   set_hl(0, "Delimiter", { link = "Orange" })
   set_hl(0, "Type", { link = "Blue" })
@@ -54,14 +55,14 @@ local function everforest_custom()
   set_hl(0, "typescriptBraces", { link = "Delimiter" })
 end
 
-M.init = function ()
+M.init = function()
   vim.cmd.colorscheme("everforest")
 
   everforest_custom()
 
   local configuration = vim.fn["everforest#get_configuration"]()
-  local palette = vim.fn["everforest#get_palette"](configuration.background, configuration.colors_override)
-
+  local palette =
+    vim.fn["everforest#get_palette"](configuration.background, configuration.colors_override)
 
   M.galaxyline_colors = {
     bg = palette.bg0[1],
@@ -75,20 +76,20 @@ M.init = function ()
     b = {
       red = palette.red[1],
       yellow = palette.yellow[1],
-      blue = palette.blue[1]
+      blue = palette.blue[1],
     },
     n = {
       yellow = palette.yellow[1],
       red = palette.red[1],
       blue = palette.blue[1],
       green = palette.green[1],
-      magenta = palette.purple[1]
+      magenta = palette.purple[1],
     },
     git = {
       add = palette.green[1],
       change = palette.blue[1],
-      delete = palette.red[1]
-    }
+      delete = palette.red[1],
+    },
   }
 
   M.initialized = true
@@ -99,4 +100,3 @@ if not M.initialized then
 end
 
 return M
-

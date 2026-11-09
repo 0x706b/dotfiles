@@ -9,7 +9,7 @@ M.init = function()
     color_overrides = {
       mocha = {
         base = "#181825",
-      }
+      },
     },
     integrations = {
       barbar = true,
@@ -21,9 +21,9 @@ M.init = function()
           warnings = { "undercurl" },
           information = { "undercurl" },
           ok = { "undercurl" },
-        }
-      }
-    }
+        },
+      },
+    },
   })
 
   local mocha = require("catppuccin.palettes").get_palette("mocha")
@@ -39,7 +39,7 @@ M.init = function()
     b = {
       red = mocha.red,
       yellow = mocha.peach,
-      blue = mocha.teal
+      blue = mocha.teal,
     },
     n = {
       red = mocha.red,
@@ -51,8 +51,8 @@ M.init = function()
     git = {
       add = mocha.green,
       change = mocha.yellow,
-      delete = mocha.red
-    }
+      delete = mocha.red,
+    },
   }
 
   vim.cmd.colorscheme("catppuccin")

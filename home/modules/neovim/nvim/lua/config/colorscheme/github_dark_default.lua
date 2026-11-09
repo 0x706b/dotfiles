@@ -6,14 +6,14 @@ M.init = function()
   require("github-theme").setup({
     groups = {
       all = {
-        StatusLine = { bg = '#222020' },
-        TabLineSel = { bg = 'sel0' },
-        CursorLine = { bg = 'bg2' }
-      }
+        StatusLine = { bg = "#222020" },
+        TabLineSel = { bg = "sel0" },
+        CursorLine = { bg = "bg2" },
+      },
     },
     options = {
-      transparent = true
-    }
+      transparent = true,
+    },
   })
 
   local palette = require("github-theme.palette.dark_default")
@@ -31,20 +31,20 @@ M.init = function()
     b = {
       red = c.error,
       yellow = c.warning,
-      blue = c.blue
+      blue = c.blue,
     },
     n = {
       red = c.red,
       yellow = c.yellow,
       blue = c.blue,
       green = c.green,
-      magenta = c.magenta
+      magenta = c.magenta,
     },
     git = {
       add = c.git.add,
       change = c.git.change,
-      delete = c.git.delete
-    }
+      delete = c.git.delete,
+    },
   }
 
   vim.cmd.colorscheme("github_dark_default")

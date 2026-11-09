@@ -8,13 +8,13 @@ M.init = function()
 
   package.loaded["zenburn"] = nil
 
-  local lush = require('lush')
+  local lush = require("lush")
 
-  local zenburn = require('zenburn')
+  local zenburn = require("zenburn")
 
-  local spec = lush.extends({ zenburn }).with(function ()
+  local spec = lush.extends({ zenburn }).with(function()
     return {
-      LspCodeLens { zenburn.DiagnosticInfo }
+      LspCodeLens({ zenburn.DiagnosticInfo }),
     }
   end)
 

@@ -94,6 +94,7 @@ in
 
           # Lua
           lua-language-server
+          stylua
 
           # Ruby
           ruby

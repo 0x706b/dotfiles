@@ -5,7 +5,7 @@ local vim_notify = require("format-on-save.error-notifiers.vim-notify")
 local prettier_eslint = formatters.if_file_exists({
   pattern = { "prettier.config.js", "eslint.config.js" },
   formatter = formatters.shell({
-    cmd = function ()
+    cmd = function()
       local dirname = vim.fn.expand("%:p:h")
       local handle = io.popen("cd " .. dirname .. " && upfind eslint.config.*")
 
@@ -16,22 +16,23 @@ local prettier_eslint = formatters.if_file_exists({
       local output = handle:read("*a")
       handle:close()
 
-      output = string.gsub(
-        string.gsub(
-          string.gsub(output, '^%s+', ''),
-          '%s+$',
-          ''
-        ),
-        '[\n\r]+',
-        ' '
-      )
+      output = string.gsub(string.gsub(string.gsub(output, "^%s+", ""), "%s+$", ""), "[\n\r]+", " ")
 
       return {
-        "prettier", "--stdin-filepath", "%", "|",
-        "eslint_d", "--fix-to-stdout", "--stdin", "--stdin-filename", "%", "--config", output
+        "prettier",
+        "--stdin-filepath",
+        "%",
+        "|",
+        "eslint_d",
+        "--fix-to-stdout",
+        "--stdin",
+        "--stdin-filename",
+        "%",
+        "--config",
+        output,
       }
-    end
-  })
+    end,
+  }),
 })
 
 format_on_save.setup({
@@ -39,7 +40,6 @@ format_on_save.setup({
   formatter_by_ft = {
     typescript = prettier_eslint,
     typescriptreact = prettier_eslint,
-    javascript = prettier_eslint
-  }
+    javascript = prettier_eslint,
+  },
 })
-

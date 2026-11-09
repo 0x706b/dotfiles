@@ -5,33 +5,33 @@ M.initialized = false
 
 M.init = function()
   mellifluous.setup({
-    color_set = 'mellifluous',
+    color_set = "mellifluous",
     mellifluous = {
       color_overrides = {
         dark = {
-          bg = function (bg)
+          bg = function(bg)
             return bg:darkened(2)
-          end
-        }
-      }
+          end,
+        },
+      },
     },
     plugins = {
-      treesitter = true
+      treesitter = true,
     },
     transparent_background = {
-      floating_windows = false
+      floating_windows = false,
     },
     flat_background = {
-      floating_windows = true
+      floating_windows = true,
     },
     highlight_overrides = {
       dark = function(hl, colors)
         hl.set("DiagnosticUnderlineError", { undercurl = true, sp = hl.get("DiagnosticError").fg })
-        hl.set("DiagnosticUnderlineWarn",  { undercurl = true, sp = hl.get("DiagnosticWarn").fg })
-        hl.set("DiagnosticUnderlineHint",  { undercurl = true, sp = hl.get("DiagnosticHint").fg })
-        hl.set("DiagnosticUnderlineInfo",  { undercurl = true, sp = hl.get("DiagnosticInfo").fg })
+        hl.set("DiagnosticUnderlineWarn", { undercurl = true, sp = hl.get("DiagnosticWarn").fg })
+        hl.set("DiagnosticUnderlineHint", { undercurl = true, sp = hl.get("DiagnosticHint").fg })
+        hl.set("DiagnosticUnderlineInfo", { undercurl = true, sp = hl.get("DiagnosticInfo").fg })
         hl.set("DiagnosticOk", { fg = colors.ui_green })
-        hl.set("DiagnosticUnderlineOk",  { undercurl = true, sp = hl.get("DiagnosticOk").fg })
+        hl.set("DiagnosticUnderlineOk", { undercurl = true, sp = hl.get("DiagnosticOk").fg })
         hl.set("DiagnosticUnnecessary", { fg = hl.get("Ignore").fg })
         hl.set("NeoTreeNormal", hl.get("Normal"))
         hl.set("NeoTreeNormalNC", hl.get("Normal"))
@@ -40,8 +40,8 @@ M.init = function()
         hl.set("NeoTreeSeparator", hl.get("VertSplit"))
         hl.set("NeoTreeWinSeparator", hl.get("VertSplit"))
         hl.set("BlinkCmpMenu", hl.get("Normal"))
-      end
-    }
+      end,
+    },
   })
 
   local hl, colors = mellifluous.load()
@@ -57,7 +57,7 @@ M.init = function()
     b = {
       red = colors.red.hex,
       yellow = colors.yellow.hex,
-      blue = colors.blue.hex
+      blue = colors.blue.hex,
     },
     n = {
       red = colors.red.hex,
@@ -69,8 +69,8 @@ M.init = function()
     git = {
       add = colors.green.hex,
       change = colors.orange.hex,
-      delete = colors.red.hex
-    }
+      delete = colors.red.hex,
+    },
   }
 
   vim.cmd.colorscheme("mellifluous")

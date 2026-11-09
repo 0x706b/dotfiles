@@ -2,19 +2,19 @@ local M = {}
 
 M.initialized = false
 
-M.init = function ()
+M.init = function()
   require("github-theme").setup({
     theme_style = "dimmed",
     overrides = function(c)
       return {
-        StatusLine = {bg = c.bg_highlight},
-        TabLineSel = {bg = c.bg_visual_selection}
+        StatusLine = { bg = c.bg_highlight },
+        TabLineSel = { bg = c.bg_visual_selection },
       }
     end,
-    transparent = true
+    transparent = true,
   })
 
-  local palette = require'github-theme.palette.dimmed'
+  local palette = require("github-theme.palette.dimmed")
 
   local c = palette()
 
@@ -30,20 +30,20 @@ M.init = function ()
     b = {
       red = c.error,
       yellow = c.warning,
-      blue = c.blue
+      blue = c.blue,
     },
     n = {
       red = c.red,
       yellow = c.yellow,
       blue = c.blue,
       green = c.green,
-      magenta = c.magenta
+      magenta = c.magenta,
     },
     git = {
       add = c.git.add,
       change = c.git.change,
-      delete = c.git.delete
-    }
+      delete = c.git.delete,
+    },
   }
 
   vim.cmd.colorscheme("github_dimmed")
@@ -56,4 +56,3 @@ if not M.initialized then
 end
 
 return M
-
