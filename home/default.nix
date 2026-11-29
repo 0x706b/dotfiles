@@ -11,14 +11,14 @@ let
   extraImports =
     if isWsl then
       [
-        ./modules/vscode-server
         ./nixos-wsl
+        ./modules/vscode-server
       ]
     else if pkgs.stdenv.hostPlatform.isDarwin then
       [ ]
     else
       [
-        ./home/nixos
+        ./nixos
         ./modules/yazi
         ./modules/hypr
         ./modules/kitty
