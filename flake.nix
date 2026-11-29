@@ -93,11 +93,13 @@
               user
               nil
               isWsl
+              ghc-version
               ;
           };
           modules = [
             home-manager.darwinModules.home-manager
             ./configuration/darwin
+            ./home
             ./home/darwin
           ];
         };

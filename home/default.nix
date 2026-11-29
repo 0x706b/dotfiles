@@ -1,6 +1,8 @@
 {
   inputs,
   user,
+  pkgs,
+  lib,
   isWsl,
   ghc-version,
   ...
@@ -8,7 +10,12 @@
 let
   extraImports =
     if isWsl then
-      [ ./modules/vscode-server ]
+      [
+        ./modules/vscode-server
+        ./nixos-wsl
+      ]
+    else if pkgs.stdenv.hostPlatform.isDarwin then
+      [ ]
     else
       [
         ./home/nixos
@@ -37,7 +44,7 @@ in
         ]
         ++ extraImports;
 
-        home.stateVersion = "26.05";
+        home.stateVersion = lib.mkDefault "26.05";
 
         home.file.".jdk/zulu25".source = pkgs.zulu25;
         home.file.".jdk/zulu".source = pkgs.zulu;
@@ -59,7 +66,12 @@ in
           ripgrep
           woff2
           gel
-          zjstatus
+          (
+            if pkgs.stdenv.hostPlatform.isDarwin then
+              inputs.zjstatus.packages.${pkgs.stdenv.hostPlatform.system}.default
+            else
+              zjstatus
+          )
           (writeShellScriptBin "upfind" ''
             DIR=$PWD
 
@@ -156,6 +168,8 @@ in
             l = "exa -hla --icons";
             lt = "exa -hla --icons --tree --level 2 --git-ignore";
             prettier-eslint_d = "~/.config/nvim/prettier-eslint_d.sh";
+          }
+          // lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) {
             "rebuild." = ''
               pushd ~/dotfiles
               sudo nixos-rebuild switch --flake .
@@ -184,7 +198,7 @@ in
 
             zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
 
-            export PATH="$(npm config get prefix)/bin:$PATH:$HOME/.gem/ruby/2.7.0/bin:$HOME/go/bin/windows_amd64"
+            export PATH="$(npm config get prefix)/bin:$PATH:$HOME/.gem/ruby/2.7.0/bin"
 
             if [ -n "''${NVIM_LISTEN_ADDRESS+x}" ]; then
               export COLORTERM="truecolor"
@@ -193,24 +207,6 @@ in
             # fastfetch
 
             export SSH_AUTH_SOCK=$HOME/.1password/agent.sock
-          ''
-          + pkgs.lib.optionalString isWsl ''
-            # Configure ssh forwarding
-            export SSH_AUTH_SOCK=$HOME/.ssh/agent.sock
-            # need `ps -ww` to get non-truncated command for matching
-            # use square brackets to generate a regex match for the process we want but that doesn't match the grep command running it!
-            ALREADY_RUNNING=$(ps -auxww | grep -q "[n]piperelay.exe -ei -s //./pipe/openssh-ssh-agent"; echo $?)
-            if [[ $ALREADY_RUNNING != "0" ]]; then
-                if [[ -S $SSH_AUTH_SOCK ]]; then
-                    # not expecting the socket to exist as the forwarding command isn't running (http://www.tldp.org/LDP/abs/html/fto.html)
-                    echo "removing previous socket..."
-                    rm $SSH_AUTH_SOCK
-                fi
-                echo "Starting SSH-Agent relay..."
-                # setsid to force new session to keep running
-                # set socat to listen on $SSH_AUTH_SOCK and forward to npiperelay which then forwards to openssh-ssh-agent on windows
-                (setsid socat UNIX-LISTEN:$SSH_AUTH_SOCK,fork EXEC:"npiperelay.exe -ei -s //./pipe/openssh-ssh-agent",nofork &) >/dev/null 2>&1
-            fi
           '';
 
           zplug = {
