@@ -58,7 +58,21 @@
     #   };
     # };
     settings = {
-      theme = "mellifluous";
+      theme = "cendre";
+
+      themes.cendre = {
+        bg = "#171311";
+        fg = "#e6d5c2";
+        red = "#d1766e";
+        green = "#99af6b";
+        blue = "#58bdff";
+        yellow = "#fcba81";
+        magenta = "#9480ba";
+        orange = "#ea9875";
+        cyan = "#4e89a2";
+        black = "#201b19";
+        white = "#e6d5c2";
+      };
 
       themes.vague = {
         bg = "#141415";

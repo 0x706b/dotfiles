@@ -7,17 +7,28 @@
     "<C-s>": false,
     "<C-f>": false,
     "<C-z>": false,
-    "<C-p>": false
+    "<C-p>": false,
+    "<C-n>": false
   },
   "vim.leader": "<space>",
   "vim.normalModeKeyBindings": [
     {
-      "before": ["<leader>", "r"],
-      "commands": ["editor.action.rename"]
+      "before": [
+        "<leader>",
+        "r"
+      ],
+      "commands": [
+        "editor.action.rename"
+      ]
     },
     {
-      "before": ["<leader>", "p"],
-      "commands": ["editor.action.quickFix"]
+      "before": [
+        "<leader>",
+        "p"
+      ],
+      "commands": [
+        "editor.action.quickFix"
+      ]
     }
   ],
   "vim.highlightedyank.enable": true,
@@ -82,7 +93,7 @@
   },
   "gitlens.views.commits.showStashes": true,
   "gitlens.views.scm.grouped.views": {
-    "commits": true,
+    "commits": false,
     "branches": false,
     "remotes": true,
     "stashes": false,
@@ -94,38 +105,48 @@
     "searchAndCompare": false,
     "launchpad": false
   },
-
   "editor.mouseWheelZoom": true,
   "editor.bracketPairColorization.enabled": false,
   "editor.tabSize": 2,
   "debug.javascript.autoAttachFilter": "disabled",
   "editor.semanticHighlighting.enabled": true,
-  "editor.rulers": [120],
+  "editor.rulers": [
+    120
+  ],
   "remote.autoForwardPortsSource": "hybrid",
   "chat.viewSessions.orientation": "stacked",
-  "github.copilot.enable": {
-    "*": false,
-    "plaintext": false,
-    "markdown": false,
-    "scminput": false
-  },
-  "chat.disableAIFeatures": true,
-  "workbench.colorTheme": "Vague",
   "[markdown]": {
-    "editor.defaultFormatter": "ms-vsliveshare.vsliveshare"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "nix.enableLanguageServer": true,
   "nix.serverPath": "nil",
   "nix.serverSettings": {
     "nil": {
       "formatting": {
-        "command": ["nixfmt"]
+        "command": [
+          "nixfmt"
+        ]
       },
       "flake": {
         "autoArchive": true,
         "autoEvalInputs": true
       }
     }
-  }
+  },
+  "github.copilot.selectedCompletionModel": "qwen3.5:27b",
+  "github.copilot.nextEditSuggestions.eagerness": "low",
+  "editor.minimap.renderCharacters": false,
+  "continue.enableNextEdit": false,
+  "editor.lineHeight": 1.2,
+  "continue.enableTabAutocomplete": false,
+  "workbench.startupEditor": "none",
+  "intellij.region": "americas",
+  "intellij.dataSharing": "none",
+  "redhat.telemetry.enabled": false,
+  "gopls": {},
+  "js/ts.experimental.useTsgo": true,
+  "github.copilot.enable": {
+    "typescript": false
+  },
+  "workbench.colorTheme": "Cendre"
 }
-

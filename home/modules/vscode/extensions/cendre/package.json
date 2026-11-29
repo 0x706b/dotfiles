@@ -1,0 +1,25 @@
+{
+  "name": "cendre-theme",
+  "displayName": "Cendre Theme",
+  "description": "Cendre's hard palette for Visual Studio Code",
+  "version": "0.1.2",
+  "publisher": "peter",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "files": [
+    "themes/"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Cendre",
+        "uiTheme": "vs-dark",
+        "path": "./themes/cendre-color-theme.json"
+      }
+    ]
+  }
+}

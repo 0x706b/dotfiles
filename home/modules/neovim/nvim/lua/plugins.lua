@@ -52,7 +52,7 @@ require("lazy").setup({
     end,
   },
 
-  "tpope/vim-surround",
+  { "kylechui/nvim-surround", opts = {} },
 
   {
     "windwp/nvim-autopairs",
@@ -188,6 +188,15 @@ require("lazy").setup({
 
   -- Themes
 
+  {
+    "Aejkatappaja/cendre",
+    lazy = false,
+    priority = 9999,
+    config = function()
+      require("config.colorscheme.current_color").set_colorscheme("cendre")
+    end,
+  },
+
   { "0x706b/crumbling.nvim", enabled = false },
 
   {
@@ -246,7 +255,7 @@ require("lazy").setup({
     config = function()
       require("config.colorscheme.current_color").set_colorscheme("mellifluous")
     end,
-    enabled = true,
+    enabled = false,
   },
 
   {
@@ -300,13 +309,6 @@ require("lazy").setup({
         enable_autocmd = false,
       })
       require("config.treesitter")
-    end,
-  },
-
-  {
-    "windwp/nvim-ts-autotag",
-    config = function()
-      require("config.nvim-ts-autotag")
     end,
   },
 
