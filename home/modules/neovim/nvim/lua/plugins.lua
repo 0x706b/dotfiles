@@ -80,7 +80,7 @@ require("lazy").setup({
 
   {
     "nvim-telescope/telescope.nvim",
-    tag = "v0.2.1",
+    -- tag = "v0.2.1",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       require("config.telescope")
@@ -142,7 +142,7 @@ require("lazy").setup({
     "antosha417/nvim-lsp-file-operations",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "0x706b/neo-tree.nvim",
+      "nvim-neo-tree/neo-tree.nvim",
     },
     config = function()
       require("lsp-file-operations").setup()
@@ -327,8 +327,8 @@ require("lazy").setup({
     "folke/noice.nvim",
     event = "VeryLazy",
     dependencies = {
-      -- "MunifTanjim/nui.nvim",
-      -- "rcarriga/nvim-notify",
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
     },
     config = function()
       require("config.noice")

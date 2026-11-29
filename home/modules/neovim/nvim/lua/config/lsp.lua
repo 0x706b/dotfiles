@@ -33,9 +33,9 @@ vim.diagnostic.config({
   -- Other diagnostic options can be configured here, e.g., virtual_text, float, etc.
 })
 
-lsp.handlers["textDocument/hover"] = lsp.with(lsp.handlers.hover, {
-  border = "rounded",
-})
+-- lsp.handlers["textDocument/hover"] = lsp.with(lsp.handlers.hover, {
+--   border = "rounded",
+-- })
 
 api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
   callback = function()

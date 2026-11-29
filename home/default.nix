@@ -135,6 +135,7 @@ in
 
           # AI
           # opencode
+          codex
 
           # Python
           python3

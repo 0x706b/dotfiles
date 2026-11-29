@@ -3,6 +3,8 @@ local opt, opt_local, api, map = vim.opt, vim.opt_local, vim.api, vim.keymap.set
 -- makes <leader> == <space>
 vim.g.mapleader = " "
 
+vim.o.winborder = "rounded"
+
 -- enable buffer update on file change
 opt.autoread = true
 

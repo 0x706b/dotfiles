@@ -14,10 +14,6 @@
   ...
 }:
 
-let
-  nodejs-24-overlay = import ../../overlays/nodejs-24.22.1.nix;
-  nodejs-26-overlay = import ../../overlays/nodejs-26.12.1.nix;
-in
 {
   nix.settings.experimental-features = [
     "nix-command"
@@ -32,9 +28,13 @@ in
     socat
     gcc
     iproute2
+    docker-sbx
   ];
 
   environment.variables.editor = "vim";
+  environment.extraInit = ''
+    export PATH="$PATH:/mnt/c/Users/0x706b/AppData/Local/Programs/Microsoft VS Code/bin"
+  '';
 
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
@@ -56,10 +56,9 @@ in
   nixpkgs.config.allowUnfree = true;
 
   nixpkgs.overlays = [
-    # inputs.neovim-nightly-overlay.overlays.default
-    nodejs-24-overlay
-    nodejs-26-overlay
+    inputs.neovim-nightly-overlay.overlays.default
     inputs.nix-vscode-extensions.overlays.default
+    (import ../../overlays/docker-sbx.nix)
     (self: super: {
       zjstatus = inputs.zjstatus.packages.${super.system}.default;
     })
@@ -82,6 +81,9 @@ in
   wsl.defaultUser = user;
   wsl.docker-desktop.enable = false;
   wsl.extraBin = with pkgs; [
+    # VS Code's WSL platform probe runs uname before shell initialization.
+    { src = "${coreutils}/bin/uname"; }
+
     # Binaries for Docker Desktop wsl-distro-proxy
     { src = "${coreutils}/bin/mkdir"; }
     { src = "${coreutils}/bin/cat"; }
@@ -92,7 +94,7 @@ in
     { src = "${su}/bin/usermod"; }
   ];
   wsl.wslConf.automount.root = "/mnt";
-  wsl.wslConf.interop.appendWindowsPath = true;
+  wsl.wslConf.interop.appendWindowsPath = false;
   wsl.wslConf.network.generateHosts = false;
 
   services.openssh = {
