@@ -1,9 +1,11 @@
 local M = {}
 
 M.init = function()
+  local cendre = require("cendre")
+  cendre.setup({ background = "soft" })
   vim.cmd.colorscheme("cendre")
 
-  local colors = require("cendre").colors
+  local colors = cendre.colors
   M.galaxyline_colors = {
     bg = colors.bg0,
     bg0 = colors.bg1,

@@ -56,7 +56,7 @@ in
           openai.chatgpt
         ])
         ++ [
-          (localTheme "cendre-theme" "0.1.2" ./extensions/cendre)
+          (localTheme "cendre-theme" "0.1.3" ./extensions/cendre)
           (localTheme "mellifluous-theme" "0.1.0" ./extensions/mellifluous)
         ];
     };

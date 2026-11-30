@@ -4,11 +4,11 @@ Personal Nix flake for system configuration and Home Manager. It defines a NixOS
 
 ## Hosts
 
-| Flake output | System configuration | Home Manager configuration |
-| --- | --- | --- |
-| `nixos` | `configuration/nixos/` | `home/default.nix`, with desktop modules |
-| `nixos-wsl` | `configuration/nixos-wsl/` | `home/default.nix`, with WSL-specific imports |
-| `MacBook-Pro` | `configuration/darwin/` | `home/darwin/` |
+| Flake output  | System configuration       | Home Manager configuration                    |
+| ------------- | -------------------------- | --------------------------------------------- |
+| `nixos`       | `configuration/nixos/`     | `home/default.nix`, with desktop modules      |
+| `nixos-wsl`   | `configuration/nixos-wsl/` | `home/default.nix`, with WSL-specific imports |
+| `MacBook-Pro` | `configuration/darwin/`    | `home/darwin/`                                |
 
 `flake.nix` defines the hosts and inputs; `flake.lock` pins the inputs. Home Manager is integrated into each system configuration.
 

@@ -58,7 +58,7 @@
     #   };
     # };
     settings = {
-      theme = "cendre";
+      theme = "cendre-soft";
 
       themes.cendre = {
         bg = "#171311";
@@ -71,6 +71,20 @@
         orange = "#ea9875";
         cyan = "#4e89a2";
         black = "#201b19";
+        white = "#e6d5c2";
+      };
+
+      themes.cendre-soft = {
+        bg = "#231f1d";
+        fg = "#e6d5c2";
+        red = "#d1766e";
+        green = "#99af6b";
+        blue = "#58bdff";
+        yellow = "#fcba81";
+        magenta = "#9480ba";
+        orange = "#ea9875";
+        cyan = "#4e89a2";
+        black = "#2d2725";
         white = "#e6d5c2";
       };
 
