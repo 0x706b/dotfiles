@@ -2,7 +2,7 @@
   "name": "cendre-theme",
   "displayName": "Cendre Theme",
   "description": "Cendre's hard and soft palettes for Visual Studio Code",
-  "version": "0.1.4",
+  "version": "0.1.10",
   "publisher": "peter",
   "engines": {
     "vscode": "^1.80.0"
