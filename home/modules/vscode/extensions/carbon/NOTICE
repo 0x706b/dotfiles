@@ -1,0 +1,12 @@
+Carbon Themes for Visual Studio Code
+
+This extension uses color values derived from the Carbon Design System:
+https://github.com/carbon-design-system/carbon
+
+Carbon Design System
+Copyright IBM Corp.
+Licensed under the Apache License, Version 2.0.
+
+Sources: @carbon/themes 11.87.0 and @carbon/colors 11.63.0.
+The VS Code color assignments, syntax rules, and terminal mappings are an
+unofficial adaptation. IBM does not endorse this extension.

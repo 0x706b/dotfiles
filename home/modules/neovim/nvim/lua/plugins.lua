@@ -195,6 +195,7 @@ require("lazy").setup({
     config = function()
       require("config.colorscheme.current_color").set_colorscheme("cendre")
     end,
+    enabled = false,
   },
 
   { "0x706b/crumbling.nvim", enabled = false },
@@ -247,6 +248,17 @@ require("lazy").setup({
 
   { "Mofiqul/dracula.nvim", enabled = false },
 
+  {
+    "nyoom-engineering/oxocarbon.nvim",
+    lazy = false,
+    priority = 9999,
+    build = false,
+    config = function()
+      require("config.colorscheme.current_color").set_colorscheme("oxocarbon")
+    end,
+    enabled = false,
+  },
+
   { "projekt0n/github-nvim-theme", enabled = false },
 
   {
@@ -264,7 +276,7 @@ require("lazy").setup({
     config = function()
       require("config.colorscheme.current_color").set_colorscheme("kanagawa")
     end,
-    enabled = false,
+    enabled = true,
   },
 
   "rktjmp/lush.nvim",

@@ -5,7 +5,7 @@ M.initialized = false
 
 M.init = function()
   local options = {
-    theme = "wave",
+    theme = "dragon",
     overrides = function(colors)
       local theme = colors.theme
 
@@ -49,7 +49,7 @@ M.init = function()
     },
   }
 
-  vim.cmd.colorscheme("kanagawa-wave")
+  vim.cmd.colorscheme("kanagawa-dragon")
 
   M.initialized = true
 end

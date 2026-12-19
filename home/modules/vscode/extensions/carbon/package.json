@@ -1,0 +1,44 @@
+{
+  "name": "carbon-theme",
+  "displayName": "Carbon Themes",
+  "description": "Unofficial Carbon Design System themes: White, Gray 10, Gray 90, and Gray 100",
+  "version": "0.1.0",
+  "publisher": "peter",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "files": [
+    "themes/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Carbon White",
+        "uiTheme": "vs",
+        "path": "./themes/carbon-white-color-theme.json"
+      },
+      {
+        "label": "Carbon Gray 10",
+        "uiTheme": "vs",
+        "path": "./themes/carbon-g10-color-theme.json"
+      },
+      {
+        "label": "Carbon Gray 90",
+        "uiTheme": "vs-dark",
+        "path": "./themes/carbon-g90-color-theme.json"
+      },
+      {
+        "label": "Carbon Gray 100",
+        "uiTheme": "vs-dark",
+        "path": "./themes/carbon-g100-color-theme.json"
+      }
+    ]
+  }
+}

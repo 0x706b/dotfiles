@@ -58,6 +58,7 @@ in
         ++ [
           (localTheme "cendre-theme" "0.1.3" ./extensions/cendre)
           (localTheme "mellifluous-theme" "0.1.0" ./extensions/mellifluous)
+          (localTheme "carbon-theme" "0.1.0" ./extensions/carbon)
         ];
     };
   };

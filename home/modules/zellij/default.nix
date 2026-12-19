@@ -58,7 +58,7 @@
     #   };
     # };
     settings = {
-      theme = "cendre-soft";
+      theme = "kanagawa-dragon";
 
       themes.cendre = {
         bg = "#171311";

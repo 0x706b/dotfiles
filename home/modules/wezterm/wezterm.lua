@@ -3,7 +3,7 @@ local wezterm = require 'wezterm'
 local config = wezterm.config_builder()
 
 config.color_scheme_dirs = { wezterm.config_dir .. '/themes' }
-config.color_scheme = 'cendre-soft'
+config.color_scheme = 'kanagawa-dragon'
 -- config.force_reverse_video_cursor = true -- kanagawa dragon
 
 config.inactive_pane_hsb = {
