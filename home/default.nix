@@ -198,7 +198,7 @@ in
 
             zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
 
-            export PATH="$(npm config get prefix)/bin:$PATH:$HOME/.gem/ruby/2.7.0/bin"
+            export PATH="$(npm config get prefix)/bin:$HOME/.local/bin:$PATH:$HOME/.gem/ruby/2.7.0/bin"
 
             if [ -n "''${NVIM_LISTEN_ADDRESS+x}" ]; then
               export COLORTERM="truecolor"

@@ -33,7 +33,7 @@
 
   environment.variables.editor = "vim";
   environment.extraInit = ''
-    export PATH="$PATH:/mnt/c/Users/0x706b/AppData/Local/Programs/Microsoft VS Code/bin"
+    export PATH="/mnt/c/Program Files/Docker/Docker/resources/bin:/mnt/c/Users/0x706b/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Windows/System32/OpenSSH:$PATH"
   '';
 
   programs.zsh.enable = true;
@@ -79,12 +79,15 @@
 
   wsl.enable = true;
   wsl.defaultUser = user;
-  wsl.docker-desktop.enable = false;
+  wsl.docker-desktop.enable = true;
+  virtualisation.docker.enable = false;
   wsl.extraBin = with pkgs; [
     # VS Code's WSL platform probe runs uname before shell initialization.
     { src = "${coreutils}/bin/uname"; }
 
     # Binaries for Docker Desktop wsl-distro-proxy
+    { src = "${coreutils}/bin/test"; }
+    { src = "${coreutils}/bin/stat"; }
     { src = "${coreutils}/bin/mkdir"; }
     { src = "${coreutils}/bin/cat"; }
     { src = "${coreutils}/bin/whoami"; }
@@ -107,13 +110,7 @@
     };
   };
 
-  virtualisation.docker = {
-    enable = true;
-    enableOnBoot = true;
-    autoPrune.enable = true;
-  };
-
-  systemd.services.docker-desktop-proxy.script = lib.mkForce ''${config.wsl.wslConf.automount.root}/wsl/docker-desktop/docker-desktop-user-distro proxy --docker-desktop-root ${config.wsl.wslConf.automount.root}/wsl/docker-desktop "C:\Program Files\Docker\Docker\resources"'';
+  # systemd.services.docker-desktop-proxy.script = lib.mkForce ''${config.wsl.wslConf.automount.root}/wsl/docker-desktop/docker-desktop-user-distro proxy --docker-desktop-root ${config.wsl.wslConf.automount.root}/wsl/docker-desktop "C:\Program Files\Docker\Docker\resources"'';
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
